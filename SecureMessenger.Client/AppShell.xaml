@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SecureMessenger.Client.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:SecureMessenger.Client.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource NightSurface}"
+    Shell.ForegroundColor="{StaticResource NightkeyOrange}"
+    Shell.TitleColor="{StaticResource NightkeyOrange}"
+    Shell.NavBarHasShadow="False"
+    Title="Nightkey">
+
+    <ShellContent
+        Title="Регистрация"
+        ContentTemplate="{DataTemplate pages:RegistrationPage}"
+        Route="registration"/>
+
+    <ShellContent
+        Title="Вход"
+        ContentTemplate="{DataTemplate pages:LoginPage}"
+        Route="login"/>
+
+    <ShellContent
+        Title="Чат"
+        ContentTemplate="{DataTemplate pages:ChatPage}"
+        Route="chat"/>
+        
+    <ShellContent
+        Title="За приложението"
+        ContentTemplate="{DataTemplate pages:AboutPage}"
+        Route="about"/>
+
+    <ShellContent
+        Title="Настройки"
+        ContentTemplate="{DataTemplate pages:SettingsPage}"
+        Route="settings"/>
+</Shell>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SecureMessenger.Client.Pages.AboutPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource NightBlack}"
+             Title="За приложението">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32"
+                Spacing="16"
+                MaximumWidthRequest="600"
+                HorizontalOptions="Center">
+
+            <!-- Logo -->
+            <Image Source="nightkey_logo.png"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10"/>
+
+            <!-- App name -->
+            <Label Text="Nightkey"
+                   FontSize="40"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource NightkeyOrange}"/>
+
+            <Label Text="End-to-end encrypted messaging"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource NightTextSecondary}"
+                   Margin="0,0,0,4"/>
+
+            <Label Text="Версия 1.0"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource NightTextMuted}"
+                   Margin="0,0,0,20"/>
+
+            <!-- Description card -->
+            <Border Stroke="{StaticResource NightBorder}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource NightSurface}"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="За приложението"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource NightkeyOrange}"/>
+                    <Label Text="Nightkey е защитен messenger с end-to-end криптиране. Съобщенията и файловете се шифроват локално на вашето устройство, преди да бъдат изпратени към сървъра. Никой освен подателя и получателя не може да прочете съдържанието — включително и операторът на сървъра."
+                           FontSize="13"
+                           TextColor="{StaticResource NightTextPrimary}"
+                           LineHeight="1.4"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Crypto technologies card -->
+            <Border Stroke="{StaticResource NightBorder}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource NightSurface}"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Криптографски технологии"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource NightkeyOrange}"/>
+
+                    <Grid ColumnDefinitions="Auto, *"
+                            RowDefinitions="Auto, Auto, Auto, Auto"
+                            RowSpacing="8"
+                            ColumnSpacing="16">
+                        <Label Grid.Row="0"
+                                Grid.Column="0"
+                                Text="X25519"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource NightkeyOrange}"
+                                FontSize="13"/>
+                        <Label Grid.Row="0"
+                                Grid.Column="1"
+                                Text="Elliptic Curve Diffie-Hellman за безопасен обмен на ключове"
+                                TextColor="{StaticResource NightTextSecondary}"
+                                FontSize="13"/>
+
+                        <Label Grid.Row="1"
+                                Grid.Column="0"
+                                Text="Ed25519"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource NightkeyOrange}"
+                                FontSize="13"/>
+                        <Label Grid.Row="1"
+                                Grid.Column="1"
+                                Text="Цифрови подписи за автентичност на съобщенията"
+                                TextColor="{StaticResource NightTextSecondary}"
+                                FontSize="13"/>
+
+                        <Label Grid.Row="2"
+                                Grid.Column="0"
+                                Text="AES-256-GCM"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource NightkeyOrange}"
+                                FontSize="13"/>
+                        <Label Grid.Row="2"
+                                Grid.Column="1"
+                                Text="Симетрично шифроване с интегритет на данните"
+                                TextColor="{StaticResource NightTextSecondary}"
+                                FontSize="13"/>
+
+                        <Label Grid.Row="3"
+                                Grid.Column="0"
+                                Text="HKDF-SHA256"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource NightkeyOrange}"
+                                FontSize="13"/>
+                        <Label Grid.Row="3"
+                                Grid.Column="1"
+                                Text="Извличане на криптографски ключове"
+                                TextColor="{StaticResource NightTextSecondary}"
+                                FontSize="13"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Security features card -->
+            <Border Stroke="{StaticResource NightBorder}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource NightSurface}"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Сигурностни функции"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource NightkeyOrange}"/>
+
+                    <Label Text="🔒 End-to-end криптиране на всички съобщения"
+                            FontSize="13"
+                            TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="🔑 Forward Secrecy чрез ефемерни ключове"
+                            FontSize="13"
+                            TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="⏱ Самоунищожаващи се съобщения"
+                            FontSize="13"
+                            TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="📎 Шифровани файлови прикачвания"
+                            FontSize="13"
+                            TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="🛡 Анализ на безопасността на файлове"
+                            FontSize="13"
+                            TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="👁 Защита от MITM чрез Safety Numbers"
+                            FontSize="13"
+                            TextColor="{StaticResource NightTextPrimary}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Author card -->
+            <Border Stroke="{StaticResource NightBorder}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource NightSurface}"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Автор"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource NightkeyOrange}"/>
+                    <Label Text="Станимир Алгачев"
+                           FontSize="14"
+                           TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="Дипломна работа · 2026"
+                           FontSize="12"
+                           TextColor="{StaticResource NightTextMuted}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Back button -->
+            <Button Text="← Назад"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="{StaticResource NightkeyOrange}"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="0,10,0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

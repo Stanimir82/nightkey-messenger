@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Dark square background with rounded corners -->
+  <rect width="512" height="512" rx="90" fill="#0A0A0A"/>
+  
+  <!-- Centered hexagon + key -->
+  <g transform="translate(256, 256)">
+    <!-- Outer hexagon: filled with orange -->
+    <polygon points="0,-180 156,-90 156,90 0,180 -156,90 -156,-90" fill="#FF6B35"/>
+    
+    <!-- Inner hexagon: cut out (dark) -->
+    <polygon points="0,-138 119,-69 119,69 0,138 -119,69 -119,-69" fill="#0A0A0A"/>
+    
+    <!-- Stylized key inside the hex -->
+    <circle cx="-48" cy="0" r="34" fill="none" stroke="#FF6B35" stroke-width="11"/>
+    <rect x="-15" y="-7" width="80" height="14" fill="#FF6B35"/>
+    <rect x="41" y="7" width="9" height="19" fill="#FF6B35"/>
+    <rect x="63" y="7" width="9" height="13" fill="#FF6B35"/>
+  </g>
+</svg>

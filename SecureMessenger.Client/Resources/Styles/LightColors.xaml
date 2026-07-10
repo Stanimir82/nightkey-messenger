@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="SecureMessenger.Client.Resources.Styles.LightColors">
+
+    <!-- Светла тема — мек, не крещящо бял вариант. Презаписва ключовете
+         от Styles.xaml, когато потребителят избере "Светла" в Настройки. -->
+
+    <Color x:Key="NightBlack">#ECECEC</Color>
+    <Color x:Key="NightOffBlack">#FFFFFF</Color>
+    <Color x:Key="NightSurface">#F4F4F4</Color>
+    <Color x:Key="NightSurfaceElevated">#E8E8E8</Color>
+    <Color x:Key="NightBorder">#D2D2D2</Color>
+
+    <Color x:Key="NightTextPrimary">#1A1A1A</Color>
+    <Color x:Key="NightTextSecondary">#444444</Color>
+    <Color x:Key="NightTextMuted">#7A7A7A</Color>
+
+    <!-- Бранд и статус цветове остават същите (четат се добре и на светло). -->
+    <Color x:Key="NightkeyOrange">#FF6B35</Color>
+    <Color x:Key="NightkeyOrangeHover">#E85A28</Color>
+    <Color x:Key="NightkeyOrangePressed">#CC4A1C</Color>
+    <Color x:Key="NightSuccess">#16A34A</Color>
+    <Color x:Key="NightError">#DC2626</Color>
+    <Color x:Key="NightWarning">#D97706</Color>
+</ResourceDictionary>

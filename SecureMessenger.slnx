@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="SecureMessenger.Client/SecureMessenger.Client.csproj" />
+  <Project Path="SecureMessenger.PenTest/SecureMessenger.PenTest.csproj" />
+  <Project Path="SecureMessenger.Server/SecureMessenger.Server.csproj" />
+  <Project Path="SecureMessenger.Shared/SecureMessenger.Shared.csproj" />
+  <Project Path="SecureMessenger.Tests/SecureMessenger.Tests.csproj" />
+</Solution>

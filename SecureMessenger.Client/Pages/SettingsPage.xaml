@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SecureMessenger.Client.Pages.SettingsPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource NightBlack}"
+             Title="Настройки">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Топ бар -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="20,0" HeightRequest="58" BackgroundColor="{StaticResource NightOffBlack}">
+            <Button Grid.Column="0" Text="← Назад" Clicked="OnBackClicked" BackgroundColor="Transparent"
+                    TextColor="{StaticResource NightkeyOrange}" FontSize="14" Padding="0" VerticalOptions="Center"/>
+            <Label Grid.Column="1" Text="Настройки" FontSize="16" FontAttributes="Bold" CharacterSpacing="1"
+                   TextColor="{StaticResource NightTextPrimary}" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,70,0"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="32,28" Spacing="20" MaximumWidthRequest="560" HorizontalOptions="Center">
+
+                <!-- Изглед / тема -->
+                <Border BackgroundColor="{StaticResource NightOffBlack}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="22">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16"/></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Тема" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightkeyOrange}"/>
+                        <Label Text="Избери цветова тема на приложението." FontSize="13" TextColor="{StaticResource NightTextMuted}"/>
+                        <VerticalStackLayout x:Name="ThemeList" Spacing="8"/>
+                        <Label Text="Смяната презарежда екрана." FontSize="11.5" TextColor="{StaticResource NightTextMuted}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Профил -->
+                <Border BackgroundColor="{StaticResource NightOffBlack}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="22">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="16"/></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Профил" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightkeyOrange}"/>
+
+                        <!-- Потребителско име -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Потребителско име" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource NightTextSecondary}"/>
+                            <Border BackgroundColor="{StaticResource NightSurface}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="4,0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape>
+                                <Entry x:Name="UsernameEntry" HeightRequest="48" Placeholder="потребителско име"
+                                       TextColor="{StaticResource NightTextPrimary}" PlaceholderColor="{StaticResource NightTextMuted}" BackgroundColor="Transparent"/>
+                            </Border>
+                            <Button Text="Запази потребителско име" Clicked="OnSaveUsername"
+                                    BackgroundColor="{StaticResource NightkeyOrange}" TextColor="{StaticResource NightBlack}"
+                                    FontAttributes="Bold" HeightRequest="44" CornerRadius="11"/>
+                        </VerticalStackLayout>
+
+                        <!-- Имейл -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Имейл" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource NightTextSecondary}"/>
+                            <Border BackgroundColor="{StaticResource NightSurface}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="4,0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="12"/></Border.StrokeShape>
+                                <Entry x:Name="EmailEntry" HeightRequest="48" Keyboard="Email" Placeholder="имейл за 2FA"
+                                       TextColor="{StaticResource NightTextPrimary}" PlaceholderColor="{StaticResource NightTextMuted}" BackgroundColor="Transparent"/>
+                            </Border>
+                            <Button Text="Запази имейл" Clicked="OnSaveEmail"
+                                    BackgroundColor="{StaticResource NightkeyOrange}" TextColor="{StaticResource NightBlack}"
+                                    FontAttributes="Bold" HeightRequest="44" CornerRadius="11"/>
+                        </VerticalStackLayout>
+
+                        <Label x:Name="ProfileStatus" Text="" FontSize="12.5" HorizontalTextAlignment="Center" TextColor="{StaticResource NightTextSecondary}"/>
+
+                        <Label Text="Смяната на потребителско име обновява сесията ви автоматично. Ключовете не се променят."
+                               FontSize="11.5" TextColor="{StaticResource NightTextMuted}" LineHeight="1.4"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

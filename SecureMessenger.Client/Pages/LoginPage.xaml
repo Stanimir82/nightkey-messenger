@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SecureMessenger.Client.ViewModels"
+             x:Class="SecureMessenger.Client.Pages.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource NightBlack}"
+             Title="Login">
+
+    <Grid ColumnDefinitions="0.42*,0.58*">
+
+        <!-- ============================================================ -->
+        <!-- ЛЯВ ПАНЕЛ — бранд                                            -->
+        <!-- ============================================================ -->
+        <Grid Grid.Column="0"
+              RowDefinitions="Auto,*,Auto"
+              Padding="40,40,40,32"
+              MinimumWidthRequest="260"
+              BackgroundColor="{StaticResource NightBrandBg}">
+
+            <!-- Лого + име -->
+            <HorizontalStackLayout Grid.Row="0" Spacing="13" VerticalOptions="Start">
+                <Image Source="nightkey_logo.png" HeightRequest="34" WidthRequest="34"/>
+                <Label Text="NIGHTKEY"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       CharacterSpacing="3"
+                       VerticalOptions="Center"
+                       TextColor="{StaticResource NightTextPrimary}"/>
+            </HorizontalStackLayout>
+
+            <!-- Заглавие + стълбове -->
+            <VerticalStackLayout Grid.Row="1" Spacing="36" VerticalOptions="Center" MaximumWidthRequest="400">
+                <Label Text="Разговори, които остават само ваши."
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       LineHeight="1.15"
+                       TextColor="{StaticResource NightTextPrimary}"/>
+
+                <VerticalStackLayout Spacing="22">
+                    <HorizontalStackLayout Spacing="14">
+                        <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="2"
+                                 Color="{StaticResource NightkeyOrange}" VerticalOptions="Start" Margin="0,6,0,0"/>
+                        <VerticalStackLayout Spacing="3" MaximumWidthRequest="320">
+                            <Label Text="End-to-end шифроване" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightTextPrimary}"/>
+                            <Label Text="Всяко съобщение се шифрова локално, преди да напусне устройството." FontSize="13" TextColor="#8A847C" LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="14">
+                        <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="2"
+                                 Color="{StaticResource NightkeyOrangeHover}" VerticalOptions="Start" Margin="0,6,0,0"/>
+                        <VerticalStackLayout Spacing="3" MaximumWidthRequest="320">
+                            <Label Text="Вход без парола" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightTextPrimary}"/>
+                            <Label Text="Challenge–response с Ed25519 подпис — няма парола, която да изтече." FontSize="13" TextColor="#8A847C" LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="14">
+                        <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="2"
+                                 Color="{StaticResource NightkeyOrangePressed}" VerticalOptions="Start" Margin="0,6,0,0"/>
+                        <VerticalStackLayout Spacing="3" MaximumWidthRequest="320">
+                            <Label Text="Ключовете остават при вас" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightTextPrimary}"/>
+                            <Label Text="Частните ключове живеят само в SecureStorage на това устройство." FontSize="13" TextColor="#8A847C" LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Крипто долен ред -->
+            <Label Grid.Row="2"
+                   Text="ED25519 · X25519 · AES-256-GCM"
+                   FontFamily="Consolas"
+                   FontSize="11"
+                   CharacterSpacing="1"
+                   TextColor="#564F47"
+                   VerticalOptions="End"/>
+        </Grid>
+
+        <!-- ============================================================ -->
+        <!-- ДЕСЕН ПАНЕЛ — вход                                           -->
+        <!-- ============================================================ -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="32,48"
+                                 Spacing="26"
+                                 MaximumWidthRequest="400"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+
+                <!-- Сегментен превключвател -->
+                <Border BackgroundColor="{StaticResource NightOffBlack}"
+                        Stroke="#232323" StrokeThickness="1" Padding="4">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="13"/></Border.StrokeShape>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                        <Button Grid.Column="0" Text="Вход"
+                                BackgroundColor="{StaticResource NightkeyOrange}"
+                                TextColor="{StaticResource NightBlack}"
+                                FontAttributes="Bold" FontSize="14" HeightRequest="38" CornerRadius="9"/>
+                        <Button Grid.Column="1" Text="Регистрация"
+                                Clicked="OnGoToRegistrationClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="#8A8A8A"
+                                FontSize="14" HeightRequest="38" CornerRadius="9"/>
+                    </Grid>
+                </Border>
+
+                <!-- Заглавие -->
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Добре дошъл обратно" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource NightTextPrimary}"/>
+                    <Label Text="Самоличността ви се доказва с криптографски подпис — без парола." FontSize="14" TextColor="#8A847C" LineHeight="1.4"/>
+                </VerticalStackLayout>
+
+                <!-- ===================== ФАЗА 1 ===================== -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding IsLoginStage}">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Потребителско име" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource NightTextSecondary}"/>
+                        <Border BackgroundColor="{StaticResource NightOffBlack}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="4,0">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="13"/></Border.StrokeShape>
+                            <Entry Text="{Binding Username, Mode=TwoWay}" Placeholder="вашето потребителско име" HeightRequest="50"
+                                   TextColor="{StaticResource NightTextPrimary}" PlaceholderColor="{StaticResource NightTextMuted}"
+                                   BackgroundColor="Transparent"
+                                   IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Имейл" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource NightTextSecondary}"/>
+                        <Border BackgroundColor="{StaticResource NightOffBlack}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="4,0">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="13"/></Border.StrokeShape>
+                            <Entry Text="{Binding Email, Mode=TwoWay}" Placeholder="имейл за 2FA код" Keyboard="Email" HeightRequest="50"
+                                   TextColor="{StaticResource NightTextPrimary}" PlaceholderColor="{StaticResource NightTextMuted}"
+                                   BackgroundColor="Transparent"
+                                   IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button Text="Вход"
+                            Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}"
+                            BackgroundColor="{StaticResource NightkeyOrange}"
+                            TextColor="{StaticResource NightBlack}"
+                            FontAttributes="Bold" FontSize="15" HeightRequest="52" CornerRadius="13"/>
+
+                    <Button Text="Изтрий този профил от устройството"
+                            Clicked="OnClearProfileClicked"
+                            BackgroundColor="Transparent" TextColor="{StaticResource NightTextMuted}" FontSize="12"/>
+                </VerticalStackLayout>
+
+                <!-- ===================== ФАЗА 2 — 2FA ===================== -->
+                <VerticalStackLayout Spacing="14" IsVisible="{Binding Is2faStage}">
+
+                    <!-- Нормално 2FA: потвърден подпис -->
+                    <Border BackgroundColor="#1122C55E" Stroke="#3922C55E" StrokeThickness="1" Padding="12,10"
+                            IsVisible="{Binding IsRecoveryMode, Converter={StaticResource InvertedBool}}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="13"/></Border.StrokeShape>
+                        <Label Text="✓  Криптографският подпис е потвърден" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource NightSuccess}"/>
+                    </Border>
+
+                    <!-- Възстановяване: няма подпис, възстановяваме ключове -->
+                    <Border BackgroundColor="{StaticResource NightAccentSoftBg}" Stroke="{StaticResource NightAccentSoftBorder}" StrokeThickness="1" Padding="12,10"
+                            IsVisible="{Binding IsRecoveryMode}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="13"/></Border.StrokeShape>
+                        <Label Text="🔑  Възстановяване на достъп от това устройство" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource NightkeyOrangeHover}"/>
+                    </Border>
+
+                    <Border BackgroundColor="{StaticResource NightOffBlack}" Stroke="{StaticResource NightBorder}" StrokeThickness="1" Padding="20">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14"/></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="16">
+                            <VerticalStackLayout Spacing="3" IsVisible="{Binding IsRecoveryMode, Converter={StaticResource InvertedBool}}">
+                                <Label Text="Втора стъпка (2FA)" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightTextPrimary}"/>
+                                <Label Text="Допълнително потвърждение на самоличността." FontSize="12.5" TextColor="#8A847C"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Spacing="3" IsVisible="{Binding IsRecoveryMode}">
+                                <Label Text="Възстановяване на достъп" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource NightTextPrimary}"/>
+                                <Label Text="Въведете кода от имейла, за да върнете ключовете си на това устройство." FontSize="12.5" TextColor="#8A847C"/>
+                            </VerticalStackLayout>
+
+                            <!-- Пръстов отпечатък -->
+                            <VerticalStackLayout Spacing="12" IsVisible="{Binding IsFingerprintMode}">
+                                <Label Text="☉" FontSize="56" HorizontalOptions="Center" TextColor="{StaticResource NightkeyOrange}"/>
+                                <Label Text="{Binding FingerprintStatus}" FontSize="13" HorizontalTextAlignment="Center" TextColor="{StaticResource NightTextSecondary}"/>
+                                <Button Text="Сканирай отпечатък"
+                                        Command="{Binding ScanFingerprintCommand}"
+                                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}"
+                                        BackgroundColor="{StaticResource NightkeyOrange}" TextColor="{StaticResource NightBlack}"
+                                        FontAttributes="Bold" HeightRequest="46" CornerRadius="12"/>
+                                <Button Text="Нямам биометрия — изпрати код по имейл"
+                                        Command="{Binding SwitchToEmailCommand}"
+                                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}"
+                                        BackgroundColor="Transparent" TextColor="#6B665F" FontSize="12"/>
+                            </VerticalStackLayout>
+
+                            <!-- Имейл код -->
+                            <VerticalStackLayout Spacing="12" IsVisible="{Binding IsEmailMode}">
+                                <Label FontSize="13" TextColor="{StaticResource NightTextSecondary}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Изпратихме 6-цифрен код на "/>
+                                            <Span Text="{Binding MaskedEmail}" TextColor="{StaticResource NightkeyOrangeHover}" FontAttributes="Bold"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Entry Text="{Binding OtpCode, Mode=TwoWay}" Placeholder="••••••" Keyboard="Numeric" MaxLength="6"
+                                       HorizontalTextAlignment="Center" FontSize="22" FontFamily="Consolas"
+                                       TextColor="{StaticResource NightTextPrimary}" PlaceholderColor="{StaticResource NightTextMuted}"
+                                       BackgroundColor="{StaticResource NightBlack}"/>
+                                <Label Text="{Binding OtpHelper}" FontSize="12" HorizontalTextAlignment="Center"
+                                       TextColor="{Binding OtpHasError, Converter={StaticResource ErrorColor}}"/>
+                                <Button Text="Потвърди кода"
+                                        Command="{Binding VerifyOtpCommand}"
+                                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBool}}"
+                                        BackgroundColor="{StaticResource NightkeyOrange}" TextColor="White"
+                                        FontAttributes="Bold" HeightRequest="46" CornerRadius="12"/>
+                                <Grid ColumnDefinitions="*,*">
+                                    <Button Grid.Column="0" Text="{Binding ResendLabel}" Command="{Binding ResendOtpCommand}"
+                                            IsEnabled="{Binding CanResend}" BackgroundColor="Transparent"
+                                            TextColor="{StaticResource NightTextSecondary}" FontSize="12"/>
+                                    <Button Grid.Column="1" Text="← Пръстов отпечатък" Command="{Binding SwitchToFingerprintCommand}"
+                                            IsVisible="{Binding FingerprintAvailable}" BackgroundColor="Transparent"
+                                            TextColor="#6B665F" FontSize="12"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ===================== Успех ===================== -->
+                <VerticalStackLayout Spacing="14" IsVisible="{Binding IsLoginComplete}">
+                    <Border BackgroundColor="#1122C55E" Stroke="#3922C55E" StrokeThickness="1" Padding="14,12">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="13"/></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="✓  Успешен вход" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource NightSuccess}"/>
+                            <Label Text="Сесията е валидна 24 часа." FontSize="12" TextColor="#7A756E"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Button Text="Влез в чата →"
+                            Clicked="OnGoToChatClicked"
+                            BackgroundColor="{StaticResource NightkeyOrange}"
+                            TextColor="{StaticResource NightBlack}"
+                            FontAttributes="Bold" FontSize="15" HeightRequest="52" CornerRadius="13"/>
+                </VerticalStackLayout>
+
+                <!-- Индикатор + статус -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource NightkeyOrange}"/>
+                <Label Text="{Binding StatusMessage}" FontSize="13" HorizontalTextAlignment="Center"
+                       TextColor="{Binding IsError, Converter={StaticResource ErrorColor}}"/>
+
+                <Button Text="⚙ Настройки (тема)" Clicked="OnGoToSettingsClicked"
+                        BackgroundColor="Transparent" TextColor="{StaticResource NightTextSecondary}" FontSize="12"
+                        Margin="0,6,0,0"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

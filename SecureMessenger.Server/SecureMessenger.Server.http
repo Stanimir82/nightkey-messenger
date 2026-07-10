@@ -1,0 +1,164 @@
+@hostAddress = http://localhost:5182
+
+### Health check - проверка че сървърът работи
+GET {{hostAddress}}/health
+Accept: application/json
+
+###
+
+### Register a new user (тестов request с примерни ключове)
+# Внимание: тези ключове са фиктивни. Реална регистрация изисква
+# реално генериран keypair и реален подпис на username-а.
+POST {{hostAddress}}/api/users/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "identityKeyX25519": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "signingKeyEd25519": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "proofOfPossession": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}
+
+###
+
+### Get public keys of a user
+GET {{hostAddress}}/api/users/alice/public-keys
+Accept: application/json
+
+###
+
+### Get public keys of non-existent user (трябва да върне 404)
+GET {{hostAddress}}/api/users/nonexistent/public-keys
+Accept: application/json
+###
+
+### --- AUTH ENDPOINTS ---
+
+### Защитен endpoint без token - трябва да върне 401 Unauthorized
+GET {{hostAddress}}/api/me
+Accept: application/json
+
+###
+
+### Login challenge за несъществуващ user - трябва да върне 404
+POST {{hostAddress}}/api/auth/challenge
+Content-Type: application/json
+
+{
+  "username": "nonexistent"
+}
+
+###
+
+### Verify с фиктивни данни - трябва да върне 401 Unauthorized
+POST {{hostAddress}}/api/auth/verify
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "challenge": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}
+
+###
+
+### Защитен endpoint с грешен token - трябва да върне 401
+GET {{hostAddress}}/api/me
+Authorization: Bearer this.is.not.a.valid.jwt
+Accept: application/json
+###
+
+### --- ATTACHMENT ENDPOINTS ---
+
+### Upload без token - трябва да върне 401
+POST {{hostAddress}}/api/attachments/upload
+Content-Type: application/json
+
+{
+  "fileId": "00000000-0000-0000-0000-000000000001",
+  "senderUsername": "alice",
+  "recipientUsername": "umit",
+  "encryptedFileName": "AAAA",
+  "ephemeralPublicKey": "AAAA",
+  "nonce": "AAAA",
+  "ciphertext": "AAAA",
+  "signature": "AAAA",
+  "originalSizeBytes": 100,
+  "createdAt": "2026-05-05T12:00:00Z"
+}
+
+###
+
+### Download без token - трябва да върне 401
+GET {{hostAddress}}/api/attachments/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+###
+
+### Download на несъществуващ файл с грешен token - 401
+GET {{hostAddress}}/api/attachments/11111111-1111-1111-1111-111111111111
+Authorization: Bearer not.a.valid.token
+Accept: application/json
+
+###
+# SQL INJECTION TEST 1: Класически OR '1'='1' tautology
+# Опит за обикаляне на auth чрез injection в username
+POST {{hostAddress}}/api/auth/challenge
+Content-Type: application/json
+
+{
+  "username": "alice' OR '1'='1"
+}
+
+###
+# SQL INJECTION TEST 2: DROP TABLE опит
+# Опит за изтриване на Users таблицата
+POST {{hostAddress}}/api/auth/challenge
+Content-Type: application/json
+
+{
+  "username": "alice'; DROP TABLE \"Users\"; --"
+}
+
+###
+# SQL INJECTION TEST 3: UNION SELECT за data leak
+# Опит за извличане на ключове
+POST {{hostAddress}}/api/auth/challenge
+Content-Type: application/json
+
+{
+  "username": "x' UNION SELECT * FROM \"Users\" --"
+}
+
+###
+# JWT FORGE TEST 1: Невалиден token (random string)
+GET {{hostAddress}}/api/me
+Authorization: Bearer this.is.not.a.real.jwt
+Accept: application/json
+
+###
+# JWT FORGE TEST 2: Modified payload — атакуващ опитва да forge-не token като alice
+# Този token е създаден от atакуващ с грешен secret
+# Header: {"alg":"HS256","typ":"JWT"}
+# Payload: {"unique_name":"alice","exp":9999999999}
+# Signature: invalid (created with wrong key)
+GET {{hostAddress}}/api/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFsaWNlIiwiZXhwIjo5OTk5OTk5OTk5fQ.fake_signature_made_with_wrong_key
+Accept: application/json
+
+###
+# JWT FORGE TEST 3: None algorithm attack
+# Header: {"alg":"none","typ":"JWT"}
+# Payload: {"unique_name":"alice","exp":9999999999}
+# Signature: празна
+GET {{hostAddress}}/api/me
+Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1bmlxdWVfbmFtZSI6ImFsaWNlIiwiZXhwIjo5OTk5OTk5OTk5fQ.
+Accept: application/json
+
+###
+# JWT FORGE TEST 4: Expired token (от 1970)
+# Header: {"alg":"HS256","typ":"JWT"}
+# Payload: {"unique_name":"alice","exp":1}
+GET {{hostAddress}}/api/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFsaWNlIiwiZXhwIjoxfQ.invalid
+Accept: application/json

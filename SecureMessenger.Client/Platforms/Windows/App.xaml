@@ -1,0 +1,43 @@
+﻿<maui:MauiWinUIApplication
+    x:Class="SecureMessenger.Client.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui"
+    xmlns:local="using:SecureMessenger.Client.WinUI">
+
+    <maui:MauiWinUIApplication.Resources>
+        <ResourceDictionary>
+            <!-- Nightkey: replace default WinUI blue focus accents with orange -->
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#FF6B35" />
+            <SolidColorBrush x:Key="SystemControlHighlightAltAccentBrush" Color="#FF6B35" />
+            <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#FF6B35" />
+            <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#FF6B35" />
+            <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#FF6B35" />
+            <SolidColorBrush x:Key="SystemAccentColorBrush" Color="#FF6B35" />
+            <Color x:Key="SystemAccentColor">#FF6B35</Color>
+            
+            <!-- Text selection highlight color -->
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#FF6B35" />
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColorPointerOver" Color="#FF8855" />
+            
+            <!-- Picker / ComboBox highlight when item is selected -->
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#FF6B35" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#FF8855" />
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#E55520" />
+
+            <!-- TextBox/Entry focus underline (the bottom line that appears when focused) -->
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#FF6B35" />
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#FF8855" />
+            <SolidColorBrush x:Key="TextControlBorderBrush" Color="#333333" />
+            
+            <!-- TextBox background when focused (we want to keep our dark surface) -->
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#1E1E1E" />
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#1E1E1E" />
+            
+            <!-- ComboBox focus border -->
+            <SolidColorBrush x:Key="ComboBoxBorderBrushFocused" Color="#FF6B35" />
+            <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#FF8855" />
+        </ResourceDictionary>
+    </maui:MauiWinUIApplication.Resources>
+
+</maui:MauiWinUIApplication>
